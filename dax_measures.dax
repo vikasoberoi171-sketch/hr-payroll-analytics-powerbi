@@ -1,0 +1,44 @@
+// ============================================================================
+// HR & Payroll Analytics — Power BI DAX Measures
+// Author: Vikas Singh | Training Project at IICS Institute, New Delhi
+// ============================================================================
+
+Headcount = DISTINCTCOUNT( dim_employees[EMPLOYEE_ID] )
+
+Total Basic Salary = SUM( fact_payroll_audited[BASIC_SALARY] )
+
+Total Audited Gross Payroll = SUM( fact_payroll_audited[AUDITED_GROSS_SALARY] )
+
+Total Raw Gross Payroll (Before Audit) = SUM( fact_payroll_audited[RAW_GROSS_SALARY] )
+
+Payroll Overpayment Prevented =
+[Total Raw Gross Payroll (Before Audit)] - [Total Audited Gross Payroll]
+
+Total Statutory Deductions = SUM( fact_payroll_audited[TOTAL_DEDUCTIONS] )
+
+Total Net Payroll = SUM( fact_payroll_audited[NET_SALARY] )
+
+Average Net Salary = AVERAGE( fact_payroll_audited[NET_SALARY] )
+
+Deduction Ratio % =
+DIVIDE( [Total Statutory Deductions], [Total Audited Gross Payroll], 0 )
+
+Records Corrected in ETL =
+CALCULATE(
+    COUNTROWS( fact_payroll_audited ),
+    fact_payroll_audited[AUDIT_STATUS] = "Corrected in ETL"
+)
+
+Data Quality Pass Rate % =
+DIVIDE(
+    [Headcount] - [Records Corrected in ETL],
+    [Headcount],
+    0
+)
+
+Dept Payroll Share % =
+DIVIDE(
+    [Total Net Payroll],
+    CALCULATE( [Total Net Payroll], ALL( dim_employees[DEPARTMENT] ) ),
+    0
+)

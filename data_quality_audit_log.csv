@@ -1,0 +1,8 @@
+EMP_KEY,EMPLOYEE_NAME,FIELD,RAW_VALUE,CORRECTED_VALUE,ISSUE_DESCRIPTION
+1,Yogesh,HRA,BLANK,375.00,Missing HRA formula output
+1,Yogesh,G.I.PREMIUM,B,40,Non-numeric text broke SUM/deductions
+2,Shilpa,HRA,3000.00,300.00,300% typed instead of 30% for Basic <= 1000
+4,Gursimran,HRA,300.00,30.00,300% typed instead of 30% for Basic <= 1000
+5,Kritika,HRA,3000.00,300.00,300% typed instead of 30% for Basic <= 1000
+6,Arti,HRA,2250.00,225.00,300% typed instead of 30% for Basic <= 1000
+9,Kamal,HRA,3000.00,300.00,300% typed instead of 30% for Basic <= 1000
